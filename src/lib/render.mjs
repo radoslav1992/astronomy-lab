@@ -8,7 +8,7 @@ const LIGHT='#ffe9a8',PALE='#eef1f3',GRAY='#9aa5af',DIM='#5b6670',GOLD='#f2c15f'
 const INK='#1f3f8f',RED='#b01e2e',PENCIL='#5c6670'; // on plate glass
 const n2=x=>+x.toFixed(2);
 // 1.5e+8 is written 1.5 × 10⁸.
-const UP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},powers=t=>String(t).replace(/(\d)e([+-])(\d+)/g,(_,digit,sign,n)=>`${digit} × 10${sign==='-'?'⁻':''}${[...n].map(c=>UP[c]).join('')}`);
+const UP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},powers=t=>String(t).replace(/(\d)e([+-])(\d+)/g,(_,digit,sign,n)=>`${digit} × 10${sign==='-'?'⁻':''}${[...n].map(c=>UP[c]).join('')}`);
 // Small luminosities keep three significant figures instead of rounding to 0.
 const sig=n=>n>=1000?f(n,0):n>=1?f(n):n.toLocaleString('en-US',{maximumSignificantDigits:3});
 const circle=(x,y,r,fill,extra='')=>`<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="${fill}" ${extra}/>`;

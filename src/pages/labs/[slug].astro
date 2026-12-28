@@ -18,5 +18,5 @@ const resource={'@context':'https://schema.org','@type':'LearningResource',name:
 <div class="model-note"><h2>About this model</h2><p>{lab.assumption}</p></div>
 <AdSlot type="rectangle"/>
 <Faq title={`${lab.name}: common questions`} items={lab.qa}/>
-<section class="section"><h2>Related labs</h2><div class="lab-grid">{labs.filter(l=>l.id!==lab.id).sort((a,b)=>rank(b)-rank(a)).slice(0,3).map(l=><LabCard lab={l}/>)}</div></section>
+<section class="section no-print"><h2>Related labs</h2><div class="lab-grid">{labs.filter(l=>l.id!==lab.id).sort((a,b)=>rank(b)-rank(a)).slice(0,3).map(l=><LabCard lab={l}/>)}</div></section>
 </div><script type="application/ld+json" set:html={JSON.stringify(resource)}/></Layout>

@@ -41,4 +41,9 @@ const nav=[['Explore','/'],['Labs','/labs/'],['Planets','/planets/'],['Library',
   </div>
 </footer>
 <ConsentBanner ads={anyAds}/>
+<script>
+// A table that has to scroll sideways can be reached and scrolled with the keyboard.
+const wraps=new ResizeObserver(entries=>entries.forEach(({target:el})=>{if(el.scrollWidth>el.clientWidth+1){el.setAttribute('tabindex','0');el.setAttribute('role','group');el.setAttribute('aria-label','Table, scrolls sideways');}else['tabindex','role','aria-label'].forEach(name=>el.removeAttribute(name));}));
+document.querySelectorAll('.table-wrap').forEach(el=>wraps.observe(el));
+</script>
 </body></html>

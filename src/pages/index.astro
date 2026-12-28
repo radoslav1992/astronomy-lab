@@ -4,6 +4,7 @@ import AdSlot from '../components/AdSlot.astro';
 import Layout from '../layouts/Layout.astro';
 import Faq from '../components/Faq.astro';
 import LabCard from '../components/LabCard.astro';
+import PlanetScale from '../components/PlanetScale.astro';
 import PlanetLinks from '../components/PlanetLinks.astro';
 import {labs} from '../lib/labs.mjs';
 import {planets,sizeDiagram} from '../lib/planets.mjs';
@@ -41,7 +42,7 @@ const TIME=21*60,LATITUDE=40;
 <section class="band">
   <div class="wrap">
     <div class="section-head"><div><h2>How big is Saturn? How strong is gravity on Mars?</h2><p>Size, diameter, gravity, mass and distance for every planet, with comparisons to Earth.</p></div><a href="/planets/compare/">Compare all planets</a></div>
-    <figure class="size-figure"><div class="scroll-x" tabindex="0" role="group" aria-label="Planets to scale"><Fragment set:html={sizeDiagram(planets,{width:1270,height:360})}/></div><figcaption>All eight planets to the same scale, in order from the Sun. The gaps between them are not to scale. <a href="/planets/compare/">Planet size comparison</a></figcaption></figure>
+    <figure class="size-figure"><PlanetScale/><figcaption>All eight planets to the same scale, in order from the Sun. The gaps between them are not to scale. <a href="/planets/compare/">Planet size comparison</a></figcaption></figure>
     <PlanetLinks/>
   </div>
 </section>

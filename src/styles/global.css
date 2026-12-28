@@ -122,7 +122,7 @@ input[type=range]:focus-visible { outline-offset: 0; }
 .filter-bar + .lab-grid { margin-top: 28px; }
 
 /* Tables, set like a nautical almanac: rules at the head and foot, decimals aligned, a little air after every fourth row. */
-.table-wrap { overflow-x: auto; margin: 0 0 16px; }
+.table-wrap { position: relative; overflow-x: auto; margin: 0 0 16px; }
 table { width: 100%; border-collapse: collapse; line-height: 1.35; font-variant-numeric: tabular-nums lining-nums; }
 th, td { padding: 6px 28px 6px 0; text-align: left; vertical-align: baseline; font-weight: 400; }
 th:last-child, td:last-child { padding-right: 0; }
@@ -147,6 +147,7 @@ th[aria-sort=descending] button::after { content: ' (high to low)'; font-weight:
 /* Formulas */
 .formula { margin: 0 0 18px; font: 400 clamp(1.25rem, 1.95vw, 1.55rem)/1.45 var(--display); text-wrap: balance; overflow-wrap: anywhere; }
 .formula > span, .formula-cell > span { display: block; }
+p .formula-cell > span { display: inline; }
 .formula-cell { font-family: var(--display); font-size: 1.12em; }
 
 /* The sky plate on the home page */
@@ -165,8 +166,8 @@ th[aria-sort=descending] button::after { content: ' (high to low)'; font-weight:
 .lab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 36px; }
 .lab-card { display: block; color: var(--black); text-decoration: none; }
 .lab-card img { width: 100%; aspect-ratio: 8 / 5; }
-.lab-card h3 { margin: 14px 0 4px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-.lab-card:hover h3 { color: var(--ink-dark); text-decoration-thickness: 2px; }
+.lab-card :is(h2, h3) { margin: 14px 0 4px; font-size: 1.45rem; line-height: 1.2; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.lab-card:hover :is(h2, h3) { color: var(--ink-dark); text-decoration-thickness: 2px; }
 .lab-card p { margin: 0; line-height: 1.42; }
 .lab-card .category { display: block; margin-top: 6px; font-size: .95rem; color: var(--pencil); }
 
@@ -184,7 +185,7 @@ th[aria-sort=descending] button::after { content: ' (high to low)'; font-weight:
 .viz svg .big { font: 400 19px var(--display); }
 .readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 28px; padding: 14px 24px 16px; }
 .readout small { display: block; font-size: .95rem; line-height: 1.25; color: var(--pencil); }
-.readout strong { display: block; font: 400 1.5rem/1.2 var(--display); font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.readout strong { display: block; font: 400 1.5rem/1.2 var(--display); font-variant-numeric: lining-nums; overflow-wrap: break-word; }
 .controls { display: flex; flex-direction: column; gap: 14px; padding: 18px 24px 16px; border-left: 1px solid var(--rule); }
 .controls-main { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .controls-main :only-child { grid-column: 1 / -1; }
@@ -256,7 +257,7 @@ th[aria-sort=descending] button::after { content: ' (high to low)'; font-weight:
 /* Quiz */
 .quiz { background: var(--plate); padding: 22px 32px 28px; }
 .quiz h2 { margin: 18px 0; font-size: clamp(1.5rem, 2.4vw, 2rem); }
-.quiz-meta { display: flex; justify-content: space-between; gap: 20px; color: var(--pencil); }
+.quiz-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; color: var(--pencil); }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .answers .btn { justify-content: flex-start; min-height: 60px; text-align: left; color: var(--black); }
 .answers .btn:disabled { color: var(--pencil); background: transparent; }
@@ -293,7 +294,7 @@ th[aria-sort=descending] button::after { content: ' (high to low)'; font-weight:
 .archive { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; margin: 0; }
 .archive h2 { margin-bottom: 14px; }
 .archive .fine { margin: 24px 0 0; }
-.scroll-x { overflow-x: auto; }
+.scale-phone { display: none; }
 .quick-calc { margin: 24px 0 40px; }
 .quick-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 34rem; }
 .quick-calc .readouts { padding: 20px 0 0; }
@@ -361,7 +362,7 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
 .answer-key .worksheet-head { grid-template-columns: 1fr; margin-top: 12px; }
 .worksheet h1 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
 .worksheet h2 { margin: 32px 0 12px; font-size: 1.6rem; }
-.worksheet-meta { margin: 6px 0 0; color: var(--pencil); }
+.worksheet-meta { margin: 6px 0 0; color: var(--pencil); overflow-wrap: anywhere; }
 .worksheet-goal { margin-bottom: 4px; }
 .name-lines { display: grid; gap: 14px; }
 .name-lines span { border-bottom: 1px solid var(--pencil); font-size: .95rem; line-height: 1.6; color: var(--pencil); }
@@ -396,9 +397,14 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
   .lab-grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .weight-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { column-gap: 16px; }
+  .stat strong { font-size: 1.45rem; }
+  th, td { padding-right: 14px; }
+  .one-line td { white-space: nowrap; }
+  .last-line td:last-child { white-space: nowrap; }
   .planet-grid { gap: 32px 28px; }
   .lesson-list { grid-template-columns: 1fr; }
-  .formula-list > section { grid-template-columns: 1fr; }
+  .formula-list > section { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { grid-template-columns: 1fr; }
   .footer-apps { grid-column: 1; }
   .plate { position: relative; display: grid; background: var(--plate); padding: 22px var(--gutter) 32px; }
@@ -410,9 +416,7 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
   .sky-copy p { order: 4; margin: 24px 0 0; }
   .sky-copy .actions { order: 5; }
   .sky-controls > :first-child { grid-column: 1 / -1; }
-  .table-wrap table { min-width: 680px; }
-  .facts-table, .table-wrap .record-table { min-width: 0 !important; }
-  .scroll-x svg { min-width: 900px; }
+  .sortable, .lab-table { min-width: 680px; }
 }
 @media (max-width: 700px) {
   :root { --gutter: 20px; }
@@ -433,7 +437,7 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
   .bench { margin: 0 calc(-1 * var(--gutter)); }
   .readouts { padding: 12px var(--gutter); gap: 10px 14px; }
   .readout small { font-size: .88rem; }
-  .readout strong { font-size: 1.25rem; }
+  .readout strong { font-size: 1.15rem; }
   .controls { padding: 16px var(--gutter) 14px; }
   .fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .field-line { grid-template-columns: minmax(0, 1fr) 7.4rem; }
@@ -441,6 +445,8 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
   .note { margin-inline: calc(-1 * var(--gutter)); padding: 22px var(--gutter); }
   .quiz { margin-inline: calc(-1 * var(--gutter)); padding: 18px var(--gutter) 24px; }
   .quiz .filter-bar .btn { margin-left: 0; }
+  .quiz-meta { column-gap: 12px; }
+  .progress { gap: 5px; }
   .quick-fields { grid-template-columns: 1fr; gap: 12px; }
   .sky-controls { grid-template-columns: minmax(0, 1fr); }
   .sky-controls > :first-child { grid-column: 1; }
@@ -453,13 +459,27 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
   .worksheet-head { grid-template-columns: 1fr; }
   .facts-table:not(.formulas) th[scope=row] { width: 42%; padding-right: 14px; }
   .size-figure svg text { font-size: 22px; }
-  .scroll-x svg text { font-size: 17px; }
+  .scale-wide { display: none; }
+  .scale-phone { display: grid; gap: 14px; }
+  .scale-phone svg text { font-size: 14px; }
+  .scale-phone svg .size { font-size: 12.5px; }
+  .teacher-table, .teacher-table tbody { display: block; }
+  .teacher-table thead { display: none; }
+  .teacher-table tr { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .teacher-table tr > * { padding: 0 !important; border: 0 !important; }
+  .teacher-table th { flex-basis: 100%; font-size: 1.1rem; }
+  .teacher-table .grades::before { content: 'Grades '; }
+  .teacher-table .standards { flex-basis: 100%; }
+  .teacher-table .none { height: 0; margin-top: -4px; overflow: hidden; visibility: hidden; }
+  .teacher-table .links { padding-block: 8px !important; }
 }
 @media (max-width: 480px) {
+  .header nav { margin: 0; }
+  .header nav a { padding: 0; font-size: clamp(14.5px, 4.1vw, 16px); }
   .lab-grid { grid-template-columns: minmax(0, 1fr); }
   .lab-grid .lab-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 16px; align-items: start; align-content: start; grid-template-rows: auto auto 1fr; }
   .lab-grid .lab-card img { grid-row: 1 / 4; }
-  .lab-card h3 { margin: 0 0 4px; font-size: 1.2rem; }
+  .lab-card :is(h2, h3) { margin: 0 0 4px; font-size: 1.2rem; }
   .weight-list { grid-template-columns: 1fr 1fr; }
   .calculators .plain-list { columns: 1; }
   .formulas, .formulas tbody, .formulas tr, .formulas th, .formulas td { display: block; width: auto !important; }
@@ -470,23 +490,37 @@ abbr { text-decoration: none; margin-right: 8px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 
-/* Paper: black on white, tools and navigation left out */
+/* Paper: black on white, tools and navigation left out. A worksheet and its answer key each fit on one sheet, Letter or A4. */
 @media print {
-  @page { margin: 16mm 15mm; }
+  @page { margin: 10mm 12mm; }
   html, body, .band, .note, .bench, .viz, .planet-band, .scale-band { background: #fff !important; color: #000 !important; }
-  body { font-size: 11.5pt; line-height: 1.4; }
-  .header, footer, .skip, .no-print, .breadcrumb, .page-actions, .controls, .bench-tools, .ad-slot, .related-app, .filter-bar, .sky { display: none !important; }
+  body { font-size: 10.5pt; line-height: 1.35; }
+  .header, footer, .skip, .no-print, .breadcrumb, .page-actions, .actions, .btn, .classroom-share, .controls, .bench-tools, .ad-slot, .related-app, .filter-bar, .sky { display: none !important; }
   .worksheet, .wrap, .reading { max-width: none; padding: 0; }
-  a { color: #000; text-decoration: none; }
-  h1 { font-size: 21pt !important; }
-  h2 { font-size: 14.5pt !important; margin-top: 14pt !important; }
-  .worksheet-meta, .worksheet-foot, .fine, .name-lines span { color: #000; }
-  .worksheet-head { grid-template-columns: 1fr 12rem; }
-  .record-table th, .record-table td { height: 28pt; padding: 4pt 7pt; border-color: #000; }
-  .write-lines span { height: 24pt; border-color: #777; }
+  a, .lab-card h3, .faq summary { color: #000 !important; text-decoration: none !important; }
+  h1 { font-size: 19pt !important; }
+  h2 { font-size: 13.5pt !important; margin: 12pt 0 5pt !important; }
+  h3 { font-size: 11.5pt; }
+  p { max-width: none; margin-bottom: 5pt; }
+  .section, .reference, .explanation, .faq { padding-top: 8pt; }
+  .worksheet { font-size: 9.4pt; line-height: 1.28; }
+  .worksheet h1 { margin: 0; }
+  .worksheet h2 { font-size: 12.5pt !important; margin: 7pt 0 3pt !important; }
+  .worksheet-head, .answer-key .worksheet-head { display: block; margin: 0 0 6pt; }
+  .worksheet-meta, .worksheet-foot, .fine, .name-lines span { margin-top: 0; font-size: inherit; color: #000; }
+  .name-lines { grid-template-columns: 2fr 1fr 1fr; gap: 14pt; margin-top: 10pt; }
+  .name-lines span { border-color: #000; }
+  .steps, .questions { margin-bottom: 0; }
+  .steps li { margin-bottom: 1.5pt; }
+  .questions > li { margin-bottom: 4pt; }
+  .questions > li > p, .key-note { margin-bottom: 2pt; }
+  .table-wrap { overflow: visible; }
+  .record-table tr > :is(th, td) { height: 16.5pt; padding: 1.5pt 6pt; border-color: #000; }
+  .write-lines span { height: 5mm; border-color: #777; }
+  .worksheet-foot { margin-top: 6pt; }
   /* Black windows are printed as negatives, like the plates: black on white paper. */
   .viz svg.night { background: none !important; filter: invert(1) hue-rotate(180deg); }
   .viz svg.plate { background: none !important; }
-  .questions > li, tr, .viz { break-inside: avoid; }
+  .questions > li, tr, .viz, .size-figure, .planet-photo { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }

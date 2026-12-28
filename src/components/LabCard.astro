@@ -1,5 +1,5 @@
 ---
 // A print from the contact sheet: the lab's own diagram (public/images/labs, made by scripts/lab-prints.mjs), its name and what it does.
-const {lab,topic=false,eager=false}=Astro.props;
+const {lab,topic=false,eager=false,level:Heading='h3'}=Astro.props;
 ---
-<a class="lab-card" href={`/labs/${lab.id}/`} data-category={lab.category} data-search={`${lab.name} ${lab.description}`.toLowerCase()}><img src={`/images/labs/${lab.id}.svg`} alt="" width="640" height="400" loading={eager?'eager':'lazy'}/><h3>{lab.name}</h3><p>{lab.description}</p>{topic&&<span class="category">{lab.category}</span>}</a>
+<a class="lab-card" href={`/labs/${lab.id}/`} data-category={lab.category} data-search={`${lab.name} ${lab.description}`.toLowerCase()}><img src={`/images/labs/${lab.id}.svg`} alt="" width="640" height="400" loading={eager?'eager':'lazy'}/><Heading>{lab.name}</Heading><p>{lab.description}</p>{topic&&<span class="category">{lab.category}</span>}</a>
