@@ -1,0 +1,7 @@
+---
+// A formula set the way printed mathematics is: single-letter quantities in italics, subscripts lowered, units and words upright.
+// A `·` in the source separates independent formulas, which are set on their own lines.
+import {formulaHtml} from '../lib/formula.mjs';
+const {text}=Astro.props;
+---
+{text.split(/\s+·\s+/).map(part=><span set:html={formulaHtml(part)}/>)}

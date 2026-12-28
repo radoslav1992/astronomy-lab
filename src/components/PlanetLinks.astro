@@ -1,0 +1,6 @@
+---
+// Links to every planet page (or all but one), each with a small photograph.
+import {planets} from '../lib/planets.mjs';
+const {except='',extra=[]}=Astro.props;
+---
+<ul class="link-list">{planets.map((p,n)=>p.id!==except&&<li><a href={`/planets/${p.id}/`}><span class="disc" style={`--n:${n}`} aria-hidden="true"></span>{p.name} facts</a></li>)}{extra.map(([label,url])=><li><a href={url}>{label}</a></li>)}</ul>
