@@ -4,6 +4,7 @@ import * as s from './science.mjs';import {RING_SPAN} from './planets.mjs';
 // - plate: black, blue and red ink on pale plate glass, for geometry and scales.
 // Fonts come from .viz svg in global.css, which enlarges the words on phones, so every label has to fit at 13.5 and at 20 units.
 const f=s.fmt,DEG=Math.PI/180;
+const years=n=>`${f(n)} ${f(n)==='1'?'year':'years'}`;
 const LIGHT='#ffe9a8',PALE='#eef1f3',GRAY='#9aa5af',DIM='#5b6670',GOLD='#f2c15f',EARTH='#6fa3dc'; // on black
 const INK='#1f3f8f',RED='#b01e2e',PENCIL='#5c6670'; // on plate glass
 const n2=x=>+x.toFixed(2);
@@ -46,7 +47,7 @@ export function render(id,v,unit='au'){
  body=path(`M${n2(sx)} ${cy}${slice.map(([x,y])=>`L${n2(x)} ${n2(y)}`).join('')}Z`,`fill="${GOLD}" opacity=".3"`)+`<ellipse cx="${cx}" cy="${cy}" rx="${A}" ry="${n2(A*Math.sqrt(1-v.e*v.e)*.58)}" fill="none" stroke="${DIM}"/>`+exposures.map(([x,y])=>circle(x,y,2.4,GRAY)).join('')+line(sx,cy,px,py,GOLD)+circle(sx,cy,13,LIGHT)+circle(px,py,7.5,'#fff')
  +text(cx+A+16,cy-4,'closest',GRAY,'start')+text(cx+A+16,cy+18,`${f(r.near)} AU`,PALE,'start')+text(cx-A-16,cy-4,'farthest',GRAY,'end')+text(cx-A-16,cy+18,`${f(r.far)} AU`,PALE,'end')
  +text(320,302,'Dots mark equal steps in time, 1/24 of an orbit apart.',PALE)+text(320,326,'The shaded slice covers the same area anywhere on the orbit.',GRAY);
- metrics=[['Orbital period',`${f(r.period)} years`],['Current speed',`${f(r.speed)} km/s`],['Star distance',`${f(r.r)} AU`]];worked=`P = √(${f(v.a)}³ / ${f(v.mass)}) = ${f(r.period)} years. Closest approach: ${f(r.near)} AU; farthest: ${f(r.far)} AU.`;label='Elliptical orbit with star at one focus and moving planet';
+ metrics=[['Orbital period',years(r.period)],['Current speed',`${f(r.speed)} km/s`],['Star distance',`${f(r.r)} AU`]];worked=`P = √(${f(v.a)}³ / ${f(v.mass)}) = ${years(r.period)}. Closest approach: ${f(r.near)} AU; farthest: ${f(r.far)} AU.`;label='Elliptical orbit with star at one focus and moving planet';
  } else if(id==='moon-phases'){
  const r=s.moon(v.age),R=118,cx=176,cy=152,ox=470,oy=152,D=92,a=2*Math.PI*r.fraction,mx=ox+D*Math.cos(a),my=oy-D*Math.sin(a);
  body=`<defs><clipPath id="lit"><path d="${lit(cx,cy,R,r.fraction)}"/></clipPath></defs><g opacity=".16">${moon(cx,cy,R)}</g><g clip-path="url(#lit)">${moon(cx,cy,R)}</g>`
