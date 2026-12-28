@@ -1,10 +1,11 @@
 # Astronomy Lab
 
-An Astro astronomy learning site with a midnight observatory theme, icy cyan and starlight accents, locally optimized NASA imagery, and responsive interactive diagrams.
+An Astro astronomy learning site drawn like an astronomer’s glass photographic plate: a pale sky with black stars, blue ink for what you can press, red ink for what is measured. NASA imagery is optimized and hosted locally, and every lab has an interactive diagram.
 
 ## Included
 
-- Interactive homepage planet selector and eight planet fact guides (size, diameter, gravity, mass, density, distance from the Sun and Earth, day and year length, moons) with to-scale size comparisons, question-style sections, and FAQs.
+- A homepage star plate: tonight’s real sky for the visitor’s time zone as a photographic negative, with a time and a latitude control. Below it, prints of all the labs and the eight planets.
+- Eight planet fact guides (size, diameter, gravity, mass, density, distance from the Sun and Earth, day and year length, moons) with to-scale size comparisons, question-style sections, and FAQs.
 - Planet comparison page at `/planets/compare/`: all eight planets drawn to scale, a sortable data table, a weight-on-every-planet calculator, and planet records.
 - Thirteen labs: Keplerian orbits, Moon phases with approximate date estimates, seasons (axial tilt, noon Sun altitude, day length), solar and lunar eclipses (total, annular, partial, penumbral), gravity and escape speed, light travel time, stellar color and luminosity, telescope optics (magnification, true field, exit pupil, Dawes’ limit, maximum useful power, focal ratio), a telescope field-of-view simulator (eight targets drawn to scale in the eyepiece), exoplanet transits, parallax, black hole radius, and magnitude comparison. Each lab and field note lists its key formulas and a worked-examples table generated from the lab presets.
 - Schwarzschild radius calculator (solar, Jupiter, Earth masses or kilograms) on the black hole field note.
@@ -46,7 +47,9 @@ The three newest labs follow the same pattern, with these models:
 - **Seasons** (`sun()`, `seasons()`, `dayOfYear()`, `dayLabel()`): the Sun’s ecliptic longitude and distance come from the Astronomical Almanac’s low-precision formulas evaluated for noon UT in 2026; declination is sin δ = sin(tilt) × sin(longitude), noon altitude 90° − |latitude − δ|, and day length the sunrise equation without refraction (24 h and 0 h in polar day and night). Tests check the 2026 equinox and solstice times and the perihelion and aphelion distances in `planets.mjs`.
 - **Eclipses** (`eclipse()`): similar-triangle shadow geometry for spheres, using the Sun’s radius, Earth’s mean radius, the Moon’s diameter from `planets.mjs`, and the Moon’s distances and 5.145° orbital tilt from the NASA Moon fact sheet (constants at the top of `science.mjs`). A solar eclipse is judged at the best-placed spot on Earth; a lunar eclipse by the Moon’s offset from the axis of Earth’s shadow. Earth’s atmosphere, Earth’s rotation and timings are left out, and the lab does not predict real eclipses.
 
-A lab field can be a drop-down: `pick()` in `labs.mjs` stores the chosen option’s index as the field’s value, so links, presets, worksheets and tests treat it like any other number. A lab’s optional `related` list names the labs offered first under “Your next discovery” and linked from its field note. Diagrams with short labels pass `legible` to `svg()` in `render.mjs`, which enlarges their text on phones.
+A lab field can be a drop-down: `pick()` in `labs.mjs` stores the chosen option’s index as the field’s value, so links, presets, worksheets and tests treat it like any other number. A lab’s optional `related` list names the labs offered first under “Your next discovery” and linked from its field note. Diagram text gets its size from `.viz svg` in `global.css`, which enlarges it on phones, so leave each label in `render.mjs` room to grow to 20 units.
+
+The homepage star plate is drawn on a canvas by `src/scripts/sky-plate.ts`; the astronomy (sidereal time, altitude and azimuth, a stereographic projection) is in `src/lib/sky.mjs` and tested in `tests/sky.test.mjs`. It estimates longitude from the device’s time zone, so it asks for no location and sends nothing. The Moon and planets are left out. Star positions, constellation lines and the Milky Way outline are packed into `src/lib/sky-data.mjs` by `scripts/sky-data.mjs` from d3-celestial (copyright 2015 Olaf Frohn, BSD 3-Clause: `src/lib/sky-data.LICENSE.txt`, credited on `/about/`).
 
 Planet reference data: https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (values and units documented in `src/lib/planets.mjs`). Distances from Earth follow NASA’s perihelion/aphelion convention; moon counts include discoveries announced through 2025 (Uranus 29 counts S/2025 U1) and should be refreshed as new moons are confirmed.
 
@@ -56,7 +59,16 @@ HTTPS: the site is static and cannot redirect `http://` requests itself, and `ht
 
 Image source manifest: `src/lib/images.json`. Original NASA source links, mission credits, processing notes, and the Webb NASA/ESA/CSA/STScI credit are shown on `/about/`. Images are hosted locally as WebP (about 443 kB combined). NASA does not endorse this independent site. Refer to NASA media guidance for reuse; third-party credits remain applicable.
 
-Google Fonts provides DM Sans and Space Grotesk. The image library sends search terms to images-api.nasa.gov and loads images from images-assets.nasa.gov. The educational tools and locally stored planet photos operate without those services. Google Analytics (G-JB1EBJHB4W) measures site usage through the shared page layout. The site shows no ads (see Advertising below). `/privacy/` explains analytics, cookies, and opt-outs; keep it current when services change.
+The fonts, Old Standard TT for headings and figures and STIX Two Text for reading, are hosted in `public/fonts/` (SIL Open Font License, `public/fonts/OFL.txt`); nothing loads from Google Fonts. The image library sends search terms to images-api.nasa.gov and loads images from images-assets.nasa.gov. The educational tools and locally stored planet photos operate without those services. Google Analytics (G-JB1EBJHB4W) measures site usage through the shared page layout. The site shows no ads (see Advertising below). `/privacy/` explains analytics, cookies, and opt-outs; keep it current when services change.
+
+## Design
+
+`src/styles/global.css` starts with the rules: black is what the plate recorded, blue ink is anything you can act on, red ink marks a measurement or the current value, gray is for notes. Tool pages put the lab first and the explanation below it. Two scripts make pictures from the site’s own drawings, so run them again after changing what they draw:
+
+- `node scripts/lab-prints.mjs` writes the lab pictures in `public/images/labs/` from the diagrams in `render.mjs`.
+- `npm run og-image` writes `public/og-image.png`, the picture shown when a page is shared, from the star plate.
+
+`scripts/planet-discs.py` cut the planets out of their NASA photographs for `public/images/discs/`. On paper, diagrams with a black window print as negatives, so worksheets and labs stay black on white.
 
 ## Advertising
 

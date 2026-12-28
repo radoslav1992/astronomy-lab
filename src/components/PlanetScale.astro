@@ -1,0 +1,7 @@
+---
+// All eight planets at one scale: a single row on wide screens, two rows on phones so that nothing has to scroll sideways.
+import {planets,sizeDiagram} from '../lib/planets.mjs';
+const phone={width:350,pad:0,gap:1,least:60,scale:106/planets.find(p=>p.id==='jupiter').diameter};
+---
+<div class="scale-wide" set:html={sizeDiagram(planets,{width:1270,height:360})}/>
+<div class="scale-phone"><Fragment set:html={sizeDiagram(planets.slice(0,5),phone)}/><Fragment set:html={sizeDiagram(planets.slice(5),phone)}/></div>
